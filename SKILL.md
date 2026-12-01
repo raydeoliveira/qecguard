@@ -30,7 +30,7 @@ Subcommands (`8`):
 - **Hosted endpoint**: `https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp`
 - **Live Browser Demo**: `https://www.raymonddeoliveira.com/software#qecguard-example`
 - **GitHub Repository & Skill**: `https://github.com/raydeoliveira/qecguard` (`npx skills add raydeoliveira/qecguard`)
-- **Apify Store**: `https://apify.com/raydeoliveira/qecguard-mcp`
+- **Apify Store & Example**: `https://apify.com/raydeoliveira/qecguard-mcp` · `https://apify.com/raydeoliveira/qecguard-mcp/examples/surface-code-dem-lint`
 - **Official MCP Registry**: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest` (`io.github.raydeoliveira/qecguard`)
 - **Glama Server & Connector**: `https://glama.ai/mcp/servers/raydeoliveira/qecguard` · `https://glama.ai/mcp/connectors/io.github.raydeoliveira/qecguard`
 - **Polar Pro Checkout (`$29` one-time, 3 activations)**: `https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9`

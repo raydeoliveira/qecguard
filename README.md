@@ -92,7 +92,7 @@ Hosted & discovery links:
 - **Live Cloudflare Worker**: `https://qecguard-mcp.raymond-deoliveira.workers.dev` (MCP endpoint `POST /mcp`, health `GET`/`HEAD /health`, agent summary `GET`/`HEAD /llms.txt`, discovery card `GET`/`HEAD /.well-known/mcp/server-card.json`; free tools run live with zero auth, and metered tools accept x402 v2 Base USDC via PayAI facilitator, Polar Pro license keys, or Bearer API keys, failing closed with HTTP `402`).
 - **Live Browser Demo**: [raymonddeoliveira.com/software#qecguard-example](https://www.raymonddeoliveira.com/software#qecguard-example) (interactive Qecguard demo against the deployed Worker).
 - **Polar Pro License (`$29` one-time, 3 activations)**: [Buy Qecguard Pro](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9).
-- **Apify Store**: [raydeoliveira/qecguard-mcp](https://apify.com/raydeoliveira/qecguard-mcp).
+- **Apify Store & Example**: [raydeoliveira/qecguard-mcp](https://apify.com/raydeoliveira/qecguard-mcp) · [Surface code DEM lint example](https://apify.com/raydeoliveira/qecguard-mcp/examples/surface-code-dem-lint).
 - **Live Official MCP Registry & Glama**: [io.github.raydeoliveira/qecguard (v0.1.0)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · [Glama Server](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.raydeoliveira/qecguard).
 - **Apify Actor / Standby container**: `FROM node:22-alpine` (`0` `npm install`, non-root `USER node`, port `4321`).
 
