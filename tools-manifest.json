@@ -13,7 +13,7 @@
   "tools": [
     {
       "name": "qec_lint_dem",
-      "description": "Free tier: Stim .dem v1.15 static preflight validator (probabilities, undeclared D#/L# targets, cancelling duplicates, orphaned hyperedges).",
+      "description": "Free tier: Stim .dem v1.15 static preflight validator (probabilities, undeclared D#/L# targets, cancelling duplicates, orphaned hyperedges). Example: {\"dem\":\"error(0.01) D0 L0\\ndetector(0,0,0) D0\"}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -36,7 +36,12 @@
             "maximum": 256,
             "description": "Maximum errors/warnings returned per category (1..256, default 256)."
           }
-        }
+        },
+        "examples": [
+          {
+            "dem": "error(0.01) D0 L0\ndetector(0,0,0) D0"
+          }
+        ]
       },
       "annotations": {
         "title": "Stim DEM Preflight Linter",
@@ -48,7 +53,7 @@
     },
     {
       "name": "qec_inspect_dem",
-      "description": "Free tier: Detector-error-model graph/hypergraph inspector reporting detector/observable counts, maxDegree, connected components, graphlike fraction, and dEffLowerBound.",
+      "description": "Free tier: Detector-error-model graph/hypergraph inspector reporting detector/observable counts, maxDegree, connected components, graphlike fraction, and dEffLowerBound. Example: {\"dem\":\"error(0.01) D0 L0\\ndetector(0,0,0) D0\"}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -65,7 +70,12 @@
             "type": "boolean",
             "description": "Include per-component detector indices and error counts (default false)."
           }
-        }
+        },
+        "examples": [
+          {
+            "dem": "error(0.01) D0 L0\ndetector(0,0,0) D0"
+          }
+        ]
       },
       "annotations": {
         "title": "DEM Graph & Distance Inspector",
@@ -77,7 +87,7 @@
     },
     {
       "name": "qec_synth_dem",
-      "description": "Free tier: Deterministic rotated-surface and repetition Stim .dem v1.15 synthesizer calibrated to willow-105, sycamore-54, or ibm-heron-133 presets.",
+      "description": "Free tier: Deterministic rotated-surface and repetition Stim .dem v1.15 synthesizer calibrated to willow-105, sycamore-54, or ibm-heron-133 presets (all arguments optional). Next: pass output dem to qec_sample_syndromes or metered qec_decode_benchmark. Example: {\"code\":\"rotated-surface\",\"distance\":3,\"preset\":\"willow-105\"}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -121,7 +131,14 @@
             "type": "integer",
             "description": "Deterministic Mulberry32 PRNG seed (default 0)."
           }
-        }
+        },
+        "examples": [
+          {
+            "code": "rotated-surface",
+            "distance": 3,
+            "preset": "willow-105"
+          }
+        ]
       },
       "annotations": {
         "title": "Stim DEM Synthesizer",
@@ -133,7 +150,7 @@
     },
     {
       "name": "qec_sample_syndromes",
-      "description": "Free tier: Seeded Mulberry32 deterministic syndrome & observable-flip sampler with trigger rates and optional raw sample rows.",
+      "description": "Free tier: Seeded Mulberry32 deterministic syndrome & observable-flip sampler with trigger rates and optional raw sample rows. Next: benchmark logical error rate with metered qec_decode_benchmark. Example: {\"dem\":\"error(0.01) D0 L0\\ndetector(0,0,0) D0\",\"shots\":200,\"seed\":42}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -160,7 +177,14 @@
             "type": "boolean",
             "description": "Return per-shot detector/observable vectors (<= 4096 shots, <= 524288 bits)."
           }
-        }
+        },
+        "examples": [
+          {
+            "dem": "error(0.01) D0 L0\ndetector(0,0,0) D0",
+            "shots": 200,
+            "seed": 42
+          }
+        ]
       },
       "annotations": {
         "title": "QEC Syndrome Sampler",
@@ -172,7 +196,7 @@
     },
     {
       "name": "qec_decode_benchmark",
-      "description": "Metered ($0.005): Deterministic Union-Find and lightweight MWPM-approx syndrome decoder benchmark on DEM + explicit syndromes or seeded shots.",
+      "description": "Metered ($0.005): Deterministic Union-Find and lightweight MWPM-approx syndrome decoder benchmark on DEM + explicit syndromes or seeded shots. Example: {\"dem\":\"error(0.01) D0 L0\\ndetector(0,0,0) D0\",\"decoder\":\"uf\",\"shots\":200,\"seed\":42}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -232,7 +256,15 @@
               }
             }
           }
-        }
+        },
+        "examples": [
+          {
+            "dem": "error(0.01) D0 L0\ndetector(0,0,0) D0",
+            "decoder": "uf",
+            "shots": 200,
+            "seed": 42
+          }
+        ]
       },
       "annotations": {
         "title": "QEC Decoder Benchmark",
@@ -244,7 +276,7 @@
     },
     {
       "name": "qec_threshold_sweep",
-      "description": "Metered ($0.015): Multi-distance and multi-noise-scale sweep fitting Lambda error-suppression, threshold crossing, and Willow baseline comparison.",
+      "description": "Metered ($0.015): Multi-distance and multi-noise-scale sweep fitting Lambda error-suppression, threshold crossing, and Willow baseline comparison (all arguments optional). Example: {\"code\":\"rotated-surface\",\"distances\":[3,5],\"noiseScales\":[0.5,1.0],\"rounds\":2,\"shotsPerPoint\":100}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -312,7 +344,22 @@
             "type": "integer",
             "description": "Deterministic Mulberry32 PRNG seed (default 0)."
           }
-        }
+        },
+        "examples": [
+          {
+            "code": "rotated-surface",
+            "distances": [
+              3,
+              5
+            ],
+            "noiseScales": [
+              0.5,
+              1
+            ],
+            "rounds": 2,
+            "shotsPerPoint": 100
+          }
+        ]
       },
       "annotations": {
         "title": "QEC Threshold & Lambda Sweep",
@@ -324,7 +371,7 @@
     },
     {
       "name": "qec_drift_shield",
-      "description": "Metered ($0.010): Calibration drift safety shield comparing baseline vs current QPU snapshots for threshold breach, Lambda regression, and hotspot couplers.",
+      "description": "Metered ($0.010): Calibration drift safety shield comparing baseline vs current QPU snapshots for threshold breach, Lambda regression, and hotspot couplers. Example: {\"preset\":\"willow-105\",\"distance\":5,\"baseline\":{\"error1Q\":0.0005,\"error2Q\":0.003,\"readoutError\":0.015},\"current\":{\"error1Q\":0.0006,\"error2Q\":0.0045,\"readoutError\":0.018}}.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -537,7 +584,23 @@
             },
             "description": "Optional active physical qubit indices."
           }
-        }
+        },
+        "examples": [
+          {
+            "preset": "willow-105",
+            "distance": 5,
+            "baseline": {
+              "error1Q": 0.0005,
+              "error2Q": 0.003,
+              "readoutError": 0.015
+            },
+            "current": {
+              "error1Q": 0.0006,
+              "error2Q": 0.0045,
+              "readoutError": 0.018
+            }
+          }
+        ]
       },
       "annotations": {
         "title": "QPU Calibration Drift Shield",

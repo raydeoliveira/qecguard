@@ -1,5 +1,7 @@
 # Qecguard
 
+> **Try Live:** [Browser Demo](https://www.raymonddeoliveira.com/software#qecguard-example) · [Apify Actor](https://apify.com/raydeoliveira/qecguard-mcp) · **Buy Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · **Registry:** [io.github.raydeoliveira/qecguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · **Claude Code:** `claude mcp add --transport http qecguard https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp`
+
 Qecguard lints and inspects Stim `.dem` v1.15 detector error models, synthesizes rotated-surface and repetition DEMs, samples deterministic syndromes, benchmarks Union-Find and MWPM-approx decoders, sweeps multi-distance threshold curves, and audits QPU calibration drift. Version `0.1.0`; changes are listed in `CHANGELOG.md`.
 
 ## Quick Start
@@ -23,10 +25,10 @@ Synthesize a 3-round rotated-surface DEM calibrated to `willow-105` (`17` physic
 | Metric | Value |
 |---|---|
 | `willow-105` `d=3` `physicalQubits` / `numDetectors` | `17` / `24` |
-| Union-Find `logicalErrorRate` (`1,000` shots) | `0.009` (`avgDecodeUs: 1.5488`) |
-| MWPM-approx `logicalErrorRate` (`1,000` shots) | `0.008` (`avgDecodeUs: 2.2207`) |
-| Decoder agreement (`agreementRate`) | `0.999` (`speedupFactor: 1.4338`) |
-| Threshold sweep `d=[3,5,7]` (`300` shots/pt) `lambdaSuppression` | `3.7804` (`belowThreshold: true`) |
+| Union-Find `logicalErrorRate` (`1,000` shots) | `0.009` (~`1.5 us`/shot) |
+| MWPM-approx `logicalErrorRate` (`1,000` shots) | `0.008` (~`2.2 us`/shot) |
+| Decoder agreement (`agreementRate`) | `0.999` (`~1.4x` speedup) |
+| Threshold sweep `d=[3,5,7]` (`300` shots/pt) `lambdaSuppression` | `~3.78` (`belowThreshold: true`) |
 
 ## What It Does / What It Does Not Do
 
