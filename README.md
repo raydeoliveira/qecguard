@@ -162,4 +162,4 @@ APIFY_META_ORIGIN=STANDBY ACTOR_WEB_SERVER_PORT=0 node src/adapters/apify_main.t
 
 ## License & Support
 
-Proprietary commercial software. Copyright (c) 2026 Raymond de Oliveira. All rights reserved. See `LICENSE` and `SECURITY.md`.
+Proprietary commercial software. Copyright (c) 2026 Raymond de Oliveira. All rights reserved. The commercial licence is `COMMERCIAL_LICENSE.md` in the public GitHub repository, where `LICENSE` is the MIT licence for the documentation, manifests and skill files. Security policy: `SECURITY.md`.
