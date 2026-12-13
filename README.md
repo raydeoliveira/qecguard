@@ -1,6 +1,8 @@
 # Qecguard
 
-> **Try Live:** [Browser Demo](https://www.raymonddeoliveira.com/software#qecguard-example) · [Apify Actor](https://apify.com/raydeoliveira/qecguard-mcp) · **Buy Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · **Registry:** [io.github.raydeoliveira/qecguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · **Claude Code:** `claude mcp add --transport http qecguard https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp`
+[![raydeoliveira/qecguard MCP server](https://glama.ai/mcp/servers/raydeoliveira/qecguard/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/qecguard)
+
+> **Try Live:** [Browser Demo](https://www.raymonddeoliveira.com/software#qecguard-example) · [Apify Actor](https://apify.com/raydeoliveira/qecguard-mcp) · **Buy Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · **Registry:** [io.github.raydeoliveira/qecguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · **Claude Code:** `claude mcp add --transport http qecguard https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp` · **Skill:** `npx skills add raydeoliveira/qecguard`
 
 Qecguard lints and inspects Stim `.dem` v1.15 detector error models, synthesizes rotated-surface and repetition DEMs, samples deterministic syndromes, benchmarks Union-Find and MWPM-approx decoders, sweeps multi-distance threshold curves, and audits QPU calibration drift. Version `0.1.0`; changes are listed in `CHANGELOG.md`.
 
