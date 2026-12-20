@@ -33,7 +33,7 @@ Subcommands (`8`):
 - **Apify Store & Example**: `https://apify.com/raydeoliveira/qecguard-mcp` · `https://apify.com/raydeoliveira/qecguard-mcp/examples/surface-code-dem-lint`
 - **Official MCP Registry**: `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest` (`io.github.raydeoliveira/qecguard`)
 - **Glama Server & Connector**: `https://glama.ai/mcp/servers/raydeoliveira/qecguard` · `https://glama.ai/mcp/connectors/io.github.raydeoliveira/qecguard`
-- **Polar Pro Checkout (`$29` one-time, 3 activations)**: `https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9`
+- **Polar Pro Checkout (`$29` one-time, 3 activations)**: `https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9?utm_source=github&utm_medium=listing&utm_campaign=qecguard&utm_content=skill&utm_term=en`
 - `GET`/`HEAD /health` — Service status, version, protocol version, tool count (`7`).
 - `GET`/`HEAD /llms.txt` — Plain-text agent quickstart with free/metered tools, `claude mcp add`, and payment headers.
 - `GET`/`HEAD /.well-known/mcp/server-card.json` (and `GET`/`HEAD /`) — Tool catalog, `pricing`, `quickStart`, auth methods, and `polarCheckoutUrl`.
