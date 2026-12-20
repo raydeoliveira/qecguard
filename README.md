@@ -1,24 +1,26 @@
 # Qecguard
 
+Qecguard checks Stim `.dem` detector error models, generates surface and repetition codes, and compares how decoders handle the same errors.
+
 [![raydeoliveira/qecguard MCP server](https://glama.ai/mcp/servers/raydeoliveira/qecguard/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/qecguard)
-
-> **Try Live:** [Browser Demo](https://www.raymonddeoliveira.com/software#qecguard-example) · [Apify Actor](https://apify.com/raydeoliveira/qecguard-mcp) · **Buy Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · **Registry:** [io.github.raydeoliveira/qecguard](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · **Claude Code:** `claude mcp add --transport http qecguard https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp` · **Skill:** `npx skills add raydeoliveira/qecguard`
-
-Qecguard lints and inspects Stim `.dem` v1.15 detector error models, synthesizes rotated-surface and repetition DEMs, samples deterministic syndromes, benchmarks Union-Find and MWPM-approx decoders, sweeps multi-distance threshold curves, and audits QPU calibration drift. Version `0.1.0`; changes are listed in `CHANGELOG.md`.
 
 ## Quick Start
 
-[Try Qecguard on Apify](https://apify.com/raydeoliveira/qecguard-mcp). Run the prefilled 2-detector Stim `.dem` v1.15 lint sample, then open the default dataset. The single row reports `data.valid` as **`true`**, `data.stats.numDetectors` as **`2`**, `data.stats.numObservables` as **`1`**, `data.stats.numErrors` as **`3`**, and `data.stats.errorCount` as **`0`**. This example uses zero paid Actor events.
+Open the [two-detector example](https://www.raymonddeoliveira.com/software#qecguard-example), expand **Connect MCP, run sample, or view specs**, then select **Run DEM lint**. The model passes with two detectors, one observable and three error mechanisms. Those three entries describe possible physical errors. The linter found zero problems in the file.
 
-Lint a 2-detector Stim `.dem` v1.15 model via the hosted Streamable HTTP MCP endpoint (`2025-03-26`). This free call needs only curl.
+To check the same model with curl, send this free request.
 
 ```bash
-curl -sS https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp \
+curl -q -fsS --max-time 15 https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"qec_lint_dem","arguments":{"dem":"error(0.01) D0\nerror(0.01) D0 D1\nerror(0.01) D1 L0\ndetector(0, 0, 0) D0\ndetector(1, 0, 0) D1\nlogical_observable L0\n"}}}'
 ```
 
-Under `result.structuredContent`, `qec_lint_dem` returns `valid: true`, `stats.numDetectors: 2`, `stats.numObservables: 1`, `stats.numErrors: 3`, and `stats.errorCount: 0`. Inspecting the same DEM with `qec_inspect_dem` returns `graphlikeEdges: 3`, `hyperedges: 0`, `graphlikeFraction: 1`, and `dEffLowerBound: 3`. To keep the example handy, star [Qecguard on GitHub](https://github.com/raydeoliveira/qecguard).
+In `result.structuredContent`, look for `valid: true`, `stats.numErrors: 3` and `stats.errorCount: 0`. For a graph summary, pass the same model to `qec_inspect_dem`. It reports three graphlike edges and zero hyperedges.
+
+Linting the model is free. To compare decoders on the same errors, [open the benchmark](https://www.raymonddeoliveira.com/software#example=qec-decode-bench). Each hosted run costs $0.005 via x402 or accepts a [$29 Qecguard Pro key](https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9).
+
+[Try Qecguard on Apify](https://apify.com/raydeoliveira/qecguard-mcp). Run the prefilled 2-detector Stim `.dem` v1.15 lint sample, then open the default dataset. The single row reports `data.valid` as **`true`**, `data.stats.numDetectors` as **`2`**, `data.stats.numObservables` as **`1`**, `data.stats.numErrors` as **`3`**, and `data.stats.errorCount` as **`0`**. This example uses zero paid Actor events.
 
 ### Synthesize and benchmark a Willow distance-3 surface code
 
@@ -53,20 +55,18 @@ Synthesize a 3-round rotated-surface DEM calibrated to `willow-105` (`17` physic
 
 ## Install & Uninstall
 
+Version `0.1.0` · [Release notes](https://github.com/raydeoliveira/qecguard/releases/tag/v0.1.0)
+
 Use the hosted endpoint with `curl` or any MCP client. The public GitHub repository contains documentation, skill metadata, and packaging manifests. The local CLI and tests require a source checkout.
 
-The source checkout requires Node.js `>= 22.18.0` for native TypeScript type stripping (`0` runtime and `0` dev npm dependencies, `340,611` bytes / `332.6 KiB` source across `44` TypeScript files and `8,089` lines in `src/`, `412 KB` `src/` on disk, `888 KB` project total via `du -sk`):
+Use Node.js `>= 22.18.0` to run the TypeScript source directly. There are no npm dependencies. The 45 TypeScript files in `src/` total 359,137 bytes. Run the tests from the source directory.
 
 ```bash
 node --test tests/*.test.ts
 node --test e2e/*.test.ts
 ```
 
-Measured runs on `node v25.9.0` (macOS):
-- Unit & integration (`node --test tests/*.test.ts`): `80` tests across `20` suites in `12` test files (`80` pass, `0` fail, `0` skipped).
-- End-to-end (`node --test e2e/*.test.ts`): `147` tests across `14` test files (`147` pass, `0` fail, `0` skipped).
-- Total: `227` tests (`227` pass, `0` fail).
-- Representative CLI latency (median of `5` runs after `1` warm-up on `node v25.9.0`): `156.2 ms` (`synth-dem --preset willow-105 --distance 3 --rounds 3 --seed 42 --json`, range `149.2–160.1 ms`).
+An earlier macOS benchmark on Node.js `v25.9.0` measured the median of five runs after one warm-up. Synthesizing the three-round Willow model at distance 3 with seed 42 took 156.2 ms (149.2–160.1 ms).
 
 Install the agent skill reference from GitHub:
 
@@ -74,7 +74,9 @@ Install the agent skill reference from GitHub:
 npx skills add raydeoliveira/qecguard
 ```
 
-Connect Claude Code to the hosted MCP endpoint (free tools work without credentials; pass `-H "X-Polar-License-Key: ..."` for metered tools):
+Free tools work without credentials. For Pro, store the key in your MCP client’s secret settings under `X-Polar-License-Key`. Keep it out of prompts, shell history and shared settings.
+
+Connect Claude Code to the hosted endpoint.
 
 ```bash
 claude mcp add --transport http qecguard https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp
@@ -100,13 +102,23 @@ Hosted & discovery links:
 - **Live Official MCP Registry & Glama**: [io.github.raydeoliveira/qecguard (v0.1.0)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fqecguard/versions/latest) · [Glama Server](https://glama.ai/mcp/servers/raydeoliveira/qecguard) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.raydeoliveira/qecguard).
 - **Apify Actor / Standby container**: `FROM node:22-alpine` (`0` `npm install`, non-root `USER node`, port `4321`).
 
-To uninstall locally, remove the directory (`rm -rf qecguard`).
+If you added the server with Claude Code, run `claude mcp remove qecguard`. The hosted example installs nothing locally.
 
 ## CLI and MCP Examples
 
 ### 1. Local CLI (source checkout)
 
-Inspect capabilities and run DEM linting, synthesis, sampling, decoding, threshold sweeps, and calibration drift checks with `--json` output:
+Generate a distance-3 model and pipe it straight into the linter.
+
+```bash
+node src/adapters/cli.ts synth-dem --raw | node src/adapters/cli.ts lint-dem --strict --dem-file -
+```
+
+The default model has 24 detectors and 76 error mechanisms. It passes with zero errors and zero warnings. `--raw` writes only the Stim model to stdout. To save it, redirect the first command to a new `.dem` file.
+
+Omit `--seed` for nominal error rates. An explicit seed, including `--seed 0`, applies a reproducible variation. Use `synth-dem --json` to check `data.metadata.seeded`. For a validation check that fails on warnings or errors, use `lint-dem --dry-run --strict`.
+
+These commands show the capability manifest and JSON examples.
 
 ```bash
 node src/adapters/cli.ts --describe --json
